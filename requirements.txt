@@ -1,0 +1,12 @@
+requests>=2.31.0
+pyyaml>=6.0.1
+pytest>=8.0.0
+python-dotenv
+pyautogui
+pillow
+opencv-python
+# openai removed (using local Ollama)
+customtkinter
+packaging
+pypdf
+>=4.8.0

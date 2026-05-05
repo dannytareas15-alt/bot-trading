@@ -1,0 +1,142 @@
+# ============================================
+# Trading Bot Configuration - SPECIALIST MODE
+# ============================================
+# Mentalidad: ESPECIALISTA CONSERVADOR
+# Regla #1: PRESERVAR CAPITAL
+# Solo entra en trades de muy alta probabilidad
+
+# Trading Parameters
+confluence_threshold: 0.72  # Balanceado: selectivo pero activo
+capital: 100000
+default_amount: 1
+auto_amount: false
+risk_per_trade: 0.01        # 1% por trade
+
+# Configuracion de calidad de trade (BALANCEADO)
+trade_quality:
+  min_confidence: 72          # 72%+ de confianza (era 85% - muy alto)
+  require_checklist: false    # Checklist como guia, no bloqueo duro
+  max_trades_per_hour: 5      # Hasta 5 trades por hora
+  skip_sideways_market: true  # Solo bloquea si dice 'sideways' (no 'neutral')
+  min_risk_reward: 1.5        # Ratio minimo riesgo/beneficio
+
+# Symbols to trade
+symbols:
+  - BTCUSD
+  - ETHUSD
+
+# ============================================
+# Risk Management (ENDURECIDO)
+# ============================================
+risk_management:
+  max_daily_loss: 0.03           # Max perdida diaria 3% (era 5%)
+  max_drawdown: 0.08             # Maximo drawdown 8% (era 15%)
+  max_open_positions: 1          # Solo 1 posicion abierta a la vez
+  stop_loss_percent: 0.015       # Stop loss ajustado 1.5% (era 2%)
+  take_profit_percent: 0.03      # Take profit 3% = ratio 1:2 (era 4%)
+  consecutive_loss_limit: 2      # NUEVO: parar tras 2 perdidas seguidas
+
+# ============================================
+# Operating Hours (24h format, UTC)
+# ============================================
+operating_hours:
+  enabled: true
+  start_hour: 8              # Start trading at 8:00 UTC
+  end_hour: 22               # Stop trading at 22:00 UTC
+  days: [1, 2, 3, 4, 5]      # Monday-Friday (1=Monday, 7=Sunday)
+
+# ============================================
+# AI Models (Local Ollama Only)
+# ============================================
+ai_provider: "ollama"
+ollama:
+  base_url: "http://localhost:11434"
+  model: "llama3.2-vision"
+  timeout: 30                # Request timeout in seconds
+
+# ============================================
+# Grok API Configuration (Market Sentiment)
+# ============================================
+grok:
+  enabled: true
+  use_mock: false            # Set to true for testing without API key
+  timeframe: "1h"            # Sentiment analysis timeframe
+  weight: 0.3                # Weight in confluence calculation (0.0-1.0)
+
+# ============================================
+# Vision Analysis Configuration
+# ============================================
+vision:
+  enabled: true
+  screenshot_interval: 10    # Seconds between screenshots
+  weight: 0.4                # Weight in confluence calculation (0.0-1.0)
+  
+# ============================================
+# Quantitative Analysis Configuration
+# ============================================
+quant:
+  enabled: true
+  weight: 0.3                # Weight in confluence calculation (0.0-1.0)
+
+# ============================================
+# GUI Controller Settings (Human-like behavior)
+# ============================================
+gui:
+  # Mouse movement
+  mouse_speed_min: 200       # Minimum pixels per second
+  mouse_speed_max: 800       # Maximum pixels per second
+  bezier_control_points: 3   # Number of control points for curves
+  micro_correction_enabled: true
+  
+  # Click behavior
+  click_margin_min: 5        # Min margin from button edges (pixels)
+  click_margin_max: 10       # Max margin from button edges (pixels)
+  
+  # Timing (in seconds)
+  pause_min: 0.3             # Minimum pause between actions
+  pause_max: 0.8             # Maximum pause between actions
+  reflection_pause_min: 0.5  # Min pause before critical actions
+  reflection_pause_max: 1.5  # Max pause before critical actions
+  
+  # Typing
+  typing_speed_base: 0.1     # Base typing speed (seconds per key)
+  typing_variance: 0.1       # Variance in typing speed
+  typo_rate: 0.02            # Probability of typo (2%)
+
+# ============================================
+# Logging Configuration
+# ============================================
+logging:
+  level: "INFO"              # DEBUG, INFO, WARNING, ERROR
+  log_dir: "logs"
+  save_screenshots: true
+  screenshot_dir: "logs/screenshots"
+
+# ============================================
+# Emergency Stop Conditions
+# ============================================
+emergency_stop:
+  keywords:
+    - "connection lost"
+    - "network error"
+    - "insufficient balance"
+    - "margin call"
+    - "liquidation"
+    - "api error"
+    - "timeout"
+  auto_close_positions: true # Attempt to close positions on emergency stop
+
+# Browser Automation
+browser:
+  auto_open: true
+  target_url: "https://iqoption.com/traderoom"  # Updated for IQ Option
+
+# Biological Cycle (Human Behavior)
+bio:
+  work_hours: 8
+  break_count: 2
+  sleep_hours: 8
+
+# Risk Management
+risk:
+  max_daily_loss: 50  # GTQ or USD
